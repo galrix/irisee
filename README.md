@@ -33,7 +33,7 @@ Le thème suit le système. Pour le forcer : `<html data-theme="light">` ou `"da
 
 ## Documentation et démos
 
-Ouvrez ces fichiers dans un navigateur :
+En ligne : <https://galrix.github.io/irisee/>. Ou ouvrez ces fichiers dans un navigateur :
 
 - `css/documentation.html` : toutes les classes, avec le code à écrire
 - `css/index.html` : démo principale
@@ -42,7 +42,7 @@ Ouvrez ces fichiers dans un navigateur :
 
 ## Navigateurs
 
-Il faut un navigateur de 2024 ou plus récent (`light-dark()`). Testé avec Chrome ; pas encore avec Firefox, Safari ni un vrai téléphone.
+Il faut un navigateur de 2024 ou plus récent (`light-dark()`). Testé avec Chrome et Firefox ; pas encore avec Safari ni un vrai téléphone.
 
 ## Licence
 
