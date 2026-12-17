@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irisée CSS — démo</title>
+  <link rel="stylesheet" href="irisee.css">
+  <script src="../js/irisee.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="ir-navbar" aria-label="Principale">
+      <strong>Irisée</strong>
+      <button type="button" class="ir-menu-toggle" data-ir-menu aria-label="Menu"><span></span></button>
+      <ul>
+        <li><a href="#" aria-current="page">Accueil</a></li>
+        <li><a href="#alertes">Alertes</a></li>
+        <li><a href="#tableau">Tableau</a></li>
+        <li><a href="#formulaire">Formulaire</a></li>
+      </ul>
+      <button type="button" class="ir-theme-toggle" data-ir-theme-toggle aria-label="Thème sombre"></button>
+    </nav>
+  </header>
+  <main class="ir-container">
+    <h1>Démo Irisée CSS</h1>
+    <p class="ir-text-muted">Un aperçu du framework ; toutes les classes sont dans la <a href="documentation.html">documentation</a>. Voir aussi les <a href="variantes.html">variantes</a> et l'<a href="inscription.html">inscription par étapes</a>. <a href="#formulaire">Aller au formulaire</a></p>
+
+    <h2>Boutons</h2>
+    <div class="ir-row">
+      <button class="ir-btn">Principal</button>
+      <button class="ir-btn ir-btn-outline">Contour</button>
+      <button class="ir-btn ir-btn-secondary">Secondaire</button>
+      <button data-ir-open="supprimer" class="ir-btn ir-btn-danger">Supprimer</button>
+      <button class="ir-btn" disabled>Désactivé</button>
+      <a class="ir-btn" href="#">Lien</a>
+    </div>
+
+    <h2>Grille et cartes</h2>
+    <div class="ir-grid">
+      <article class="ir-card">
+        <h3>Carte simple</h3>
+        <p>La grille passe seule de trois colonnes à une.</p>
+      </article>
+      <article class="ir-card">
+        <img class="ir-card-img" src="exemple-article.svg" alt="">
+        <h3>Article</h3>
+        <p>Carte avec image.</p>
+      </article>
+    </div>
+
+    <h2 id="alertes">Alertes</h2>
+    <div class="ir-alert"><strong>Information</strong><br>Une mise à jour est disponible.<button type="button" class="ir-alert-close" data-ir-close aria-label="Fermer"></button></div>
+    <div class="ir-alert ir-alert-success"><strong>Succès</strong><br>Vos changements sont enregistrés.</div>
+    <div class="ir-alert ir-alert-warning"><strong>Attention</strong><br>Votre session expire bientôt.</div>
+    <div class="ir-alert ir-alert-danger"><strong>Erreur</strong><br>L'envoi a échoué.</div>
+
+    <div class="ir-alert ir-alert-success">
+      <!-- icône externe : ici un SVG « star-fill » de Bootstrap Icons (MIT) -->
+      <svg class="ir-alert-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
+      <strong>Icône externe</strong><br>Ajoutez la classe <code>ir-alert-icon</code> à votre icône.
+    </div>
+
+    <h2>Onglets</h2>
+    <div class="ir-tabs" data-ir-tabs>
+      <ul class="ir-tablist" aria-label="Réglages">
+        <li><a href="#onglet-profil">Profil</a></li>
+        <li><a href="#onglet-securite">Sécurité</a></li>
+        <li><a href="#onglet-alertes">Notifications</a></li>
+      </ul>
+      <div id="onglet-profil"><p>Votre nom et votre adresse e-mail.</p></div>
+      <div id="onglet-securite"><p>Mot de passe et connexions récentes.</p></div>
+      <div id="onglet-alertes"><p>Choisissez les messages que vous recevez.</p></div>
+    </div>
+
+    <h2 id="tableau">Tableau</h2>
+    <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Factures">
+      <table class="ir-table" data-ir-sort>
+        <caption>Dernières factures</caption>
+        <thead><tr><th scope="col">Numéro</th><th scope="col">Client</th><th scope="col">Date</th><th scope="col" class="ir-num">Montant</th><th scope="col">État</th></tr></thead>
+        <tbody>
+          <tr><td>F-001</td><td>Exemple SARL</td><td>02/12/2026</td><td class="ir-num">120&nbsp;€</td><td>Payée</td></tr>
+          <tr><td>F-002</td><td>Société Test</td><td>09/12/2026</td><td class="ir-num">340&nbsp;€</td><td>En attente</td></tr>
+          <tr><td>F-003</td><td>Atelier Démo</td><td>15/01/2027</td><td class="ir-num">1&nbsp;200,50&nbsp;€</td><td>En attente</td></tr>
+          <tr><td>F-004</td><td>Épicerie Nord</td><td>28/11/2026</td><td class="ir-num">90&nbsp;€</td><td>Payée</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="formulaire" class="ir-mt-3">Formulaire</h2>
+    <form class="ir-stack ir-card" onsubmit="return false" data-ir-validate>
+        <div class="ir-field">
+          <input id="nom" type="text" placeholder=" " autocomplete="name" required>
+          <label for="nom">Nom</label>
+        </div>
+        <div class="ir-field">
+          <input id="mail" type="email" placeholder=" " autocomplete="email" required>
+          <label for="mail">Adresse e-mail</label>
+        </div>
+        <div class="ir-field">
+          <select id="sujet">
+            <option>Question</option>
+            <option>Bug</option>
+          </select>
+          <label for="sujet">Sujet</label>
+        </div>
+        <div class="ir-field">
+          <textarea id="message" rows="3" placeholder=" " required></textarea>
+          <label for="message">Message</label>
+        </div>
+        <label><input type="checkbox" checked> Recevoir une copie</label>
+        <div class="ir-row">
+          <label><input type="radio" name="profil" checked> Particulier</label>
+          <label><input type="radio" name="profil"> Entreprise</label>
+        </div>
+        <div><button class="ir-btn">Envoyer</button></div>
+    </form>
+    <p class="ir-text-muted ir-text-center ir-mt-3">Fin de la démo</p>
+      <dialog class="ir-modal" id="supprimer" aria-labelledby="supprimer-titre">
+      <form method="dialog"><button class="ir-modal-close" aria-label="Fermer"></button></form>
+      <h2 id="supprimer-titre">Supprimer la facture ?</h2>
+      <p>La facture F-001 sera effacée. Cette action est définitive.</p>
+      <form method="dialog" class="ir-modal-actions">
+        <button class="ir-btn ir-btn-outline">Annuler</button>
+        <button class="ir-btn ir-btn-danger">Supprimer</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

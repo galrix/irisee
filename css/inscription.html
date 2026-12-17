@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irisée CSS — inscription</title>
+  <link rel="stylesheet" href="irisee.css">
+  <script src="../js/irisee.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="ir-navbar" aria-label="Principale">
+      <strong>Irisée</strong>
+      <button type="button" class="ir-menu-toggle" data-ir-menu aria-label="Menu"><span></span></button>
+      <ul>
+        <li><a href="index.html">Démo principale</a></li>
+        <li><a href="variantes.html">Variantes</a></li>
+        <li><a href="inscription.html" aria-current="page">Inscription</a></li>
+      </ul>
+      <button type="button" class="ir-theme-toggle" data-ir-theme-toggle aria-label="Thème sombre"></button>
+    </nav>
+  </header>
+  <main class="ir-container">
+    <div class="ir-mx-auto" style="max-width: 30rem">
+      <h1 class="ir-text-center">Créer un compte</h1>
+      <div class="ir-alert ir-alert-success" role="status" id="fait" hidden><strong>Formulaire complet</strong><br>Ceci est une démo : rien n'est envoyé.</div>
+      <form class="ir-card ir-stack" data-ir-steps data-ir-validate>
+        <!-- Les ronds numérotés : un titre par étape, dans le même ordre -->
+        <ol class="ir-steps">
+          <li>Compte</li>
+          <li>Profil</li>
+          <li>Validation</li>
+        </ol>
+        <!-- Étape 1 : adresse e-mail et mot de passe -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Votre compte</legend>
+          <div class="ir-field">
+            <input id="compte-mail" type="email" autocomplete="email" placeholder=" " required>
+            <label for="compte-mail">Adresse e-mail</label>
+          </div>
+          <div class="ir-field">
+            <input id="compte-mdp" type="password" minlength="8" autocomplete="new-password" placeholder=" " required>
+            <label for="compte-mdp">Mot de passe (8 caractères)</label>
+          </div>
+        </fieldset>
+        <!-- Étape 2 : prénom et nom -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Votre profil</legend>
+          <!-- Champ texte : l'<input> d'abord, puis son <label> -->
+          <div class="ir-field">
+            <input id="compte-prenom" type="text" autocomplete="given-name" placeholder=" " required>
+            <label for="compte-prenom">Prénom</label>
+          </div>
+          <div class="ir-field">
+            <input id="compte-nom" type="text" autocomplete="family-name" placeholder=" " required>
+            <label for="compte-nom">Nom</label>
+          </div>
+        </fieldset>
+        <!-- Étape 3 : cases à cocher avant l'envoi -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Dernière étape</legend>
+          <label><input type="checkbox"> Recevoir la lettre d'information</label>
+          <label><input type="checkbox" required data-ir-error="Vous devez accepter les conditions."> J'accepte les conditions d'utilisation</label>
+        </fieldset>
+        <!-- Boutons : « Précédent » et « Suivant » (cachés sans script), puis l'envoi -->
+        <div class="ir-steps-actions">
+          <button type="button" class="ir-btn ir-btn-outline" data-ir-prev hidden>Précédent</button>
+          <button type="button" class="ir-btn" data-ir-next hidden>Suivant</button>
+          <button class="ir-btn">Créer mon compte</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>
+    // démo : rien n'est envoyé, on affiche seulement le message
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.hidden = true;
+      document.getElementById('fait').hidden = false;
+    });
+  </script>
+</body>
+</html>

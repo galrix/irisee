@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irisée CSS — exemple de menu mobile</title>
+<link rel="stylesheet" href="irisee.css">
+<script src="../js/irisee.js"></script>
+<!-- la documentation affiche cette page en clair (#light) et en sombre (#dark) -->
+<script>if (location.hash) document.documentElement.dataset.theme = location.hash.slice(1);</script>
+</head>
+<body>
+<header>
+  <nav class="ir-navbar" aria-label="Exemple">
+    <strong>Mon site</strong>
+    <button type="button" class="ir-menu-toggle" data-ir-menu aria-label="Menu"><span></span></button>
+    <ul>
+      <li><a href="#" aria-current="page">Accueil</a></li>
+      <li><a href="#">Articles</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="ir-container"><p class="ir-text-muted ir-mt-2">Contenu de la page.</p></main>
+</body>
+</html>

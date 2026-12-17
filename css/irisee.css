@@ -1,0 +1,569 @@
+/* Irisée CSS */
+/* ===== Variables : pour changer le thème, il suffit de les redéfinir ===== */
+:root {
+  /* light-dark(clair, sombre) suit le réglage du système */
+  color-scheme: light dark;
+  --ir-color-primary: light-dark(#2d65e0, #4f8ff7); /* fond des boutons */
+  --ir-color-secondary: light-dark(#6f66a8, #a9a2d8);
+  --ir-color-danger: light-dark(#d32a2a, #f16060);
+  --ir-color-on-primary: light-dark(#fff, #111827); /* texte posé sur ces fonds */
+  --ir-color-link: light-dark(#1d4ed8, #93c5fd); /* liens, contours, focus */
+  --ir-color-text: light-dark(#1f2937, #e5e7eb);
+  --ir-color-muted: light-dark(#4b5563, #9ca3af);
+  --ir-color-bg: light-dark(#f6f7f9, #111827);
+  --ir-color-surface: light-dark(#fff, #18212f); /* fond des cartes, menus et fenêtres */
+  --ir-color-border: light-dark(#d1d5db, #374151);
+  --ir-color-field-border: light-dark(#6b7280, #9ca3af); /* 3:1 minimum pour le bord d'un champ */
+  --ir-color-hover: light-dark(#eceef2, #1f2937);
+  /* couleurs d'état pleines : vives en clair, pâles en sombre */
+  --ir-color-info: light-dark(#2563eb, #4f8ff7);
+  --ir-color-success: light-dark(#22c55e, #34c76a);
+  --ir-color-warning: light-dark(#facc15, #eab62f);
+  --ir-color-error: light-dark(#dc2626, #f16060);
+
+  --ir-space-1: 0.5rem;
+  --ir-space-2: 1rem;
+  --ir-space-3: 2rem;
+  --ir-radius: 0.75rem;
+  --ir-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Forcer un thème : <html data-theme="dark"> ou "light" */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* sinon .ir-btn, .ir-row ou .ir-stack le rendraient visible */
+body {
+  margin: 0;
+  font-family: var(--ir-font);
+  line-height: 1.6;
+  color: var(--ir-color-text);
+  background: var(--ir-color-bg);
+}
+h1, h2, h3 { line-height: 1.2; margin: var(--ir-space-3) 0 var(--ir-space-2); }
+p, ul, ol { margin: 0 0 var(--ir-space-2); }
+img, svg, video { max-width: 100%; height: auto; }
+/* trait court sous les titres de section, comme la navigation et les tableaux */
+h2::after { content: ""; display: block; width: 2.25rem; height: 4px; margin-top: 0.35rem; border-radius: 999px; background: var(--ir-color-primary); }
+h2.ir-text-center::after, .ir-text-center h2::after { margin-inline: auto; }
+a { color: var(--ir-color-link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 3px; }
+hr { margin: var(--ir-space-3) 0; border: 0; border-top: 2px solid var(--ir-color-border); }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--ir-color-link); outline-offset: 2px; }
+
+/* ===== Mise en page ===== */
+main { padding-bottom: var(--ir-space-3); } /* de l'air en bas de page */
+.ir-container { width: min(100% - 2 * var(--ir-space-2), 70rem); margin-inline: auto; }
+.ir-grid {
+  display: grid;
+  gap: var(--ir-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+.ir-row { display: flex; flex-wrap: wrap; gap: var(--ir-space-1); align-items: center; }
+.ir-stack { display: flex; flex-direction: column; gap: var(--ir-space-2); }
+
+/* ===== Composants ===== */
+.ir-btn {
+  --ir-btn-color: var(--ir-color-primary);
+  display: inline-block;
+  padding: 0.55rem 1.4rem;
+  border: 2px solid var(--ir-btn-color);
+  border-radius: 999px;
+  background: var(--ir-btn-color);
+  color: var(--ir-color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.ir-btn:hover { transform: scale(1.06); }
+.ir-btn:active { transform: scale(0.95); }
+.ir-btn-outline { background: transparent; color: var(--ir-btn-color); }
+.ir-btn-secondary { --ir-btn-color: var(--ir-color-secondary); }
+.ir-btn-danger { --ir-btn-color: var(--ir-color-danger); }
+.ir-btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ir-btn { transition: none; }
+  .ir-btn:hover, .ir-btn:active { transform: none; }
+  .ir-btn:hover { filter: brightness(1.1); } /* retour visuel sans mouvement */
+}
+
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="range"], [type="color"], [type="image"]), select, textarea {
+  display: block;
+  width: 100%;
+  padding: var(--ir-space-1);
+  border: 1px solid var(--ir-color-field-border);
+  border-radius: var(--ir-radius);
+  background: var(--ir-color-bg);
+  color: var(--ir-color-text);
+}
+
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), select, textarea):focus {
+  border-color: var(--ir-color-primary);
+  /* un seul trait, à cheval sur la bordure : bordure + ombre donnent une épaisseur inégale avec le zoom d'écran */
+  outline: 2px solid var(--ir-color-primary);
+  outline-offset: -1px;
+}
+input[type="checkbox"], input[type="radio"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0 0.35rem 0 0;
+  vertical-align: middle; /* indépendant de la ligne de base, que la coche déplacerait */
+  position: relative;
+  top: -0.1em;
+  border: 2px solid var(--ir-color-field-border);
+  border-radius: 0.35rem;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
+}
+input[type="radio"] { border-radius: 50%; }
+input[type="checkbox"]:is(:checked, :indeterminate) { border-color: var(--ir-color-primary); background: var(--ir-color-primary); }
+input[type="checkbox"]:is(:checked, :indeterminate)::before { content: ""; width: 0.7rem; height: 0.7rem; background: var(--ir-color-on-primary); clip-path: polygon(14% 44%, 0 59%, 38% 96%, 100% 24%, 85% 10%, 37% 66%); }
+input[type="checkbox"]:indeterminate::before { clip-path: inset(40% 0); }
+input[type="radio"]:checked { border: 0.35rem solid var(--ir-color-primary); }
+input:is([type="checkbox"], [type="radio"]):enabled:hover { transform: scale(1.1); }
+input:is([type="checkbox"], [type="radio"]):enabled:active { transform: scale(0.95); }
+input:is([type="checkbox"], [type="radio"]):disabled { opacity: 0.5; cursor: default; }
+/* champ en erreur, avec ou sans .ir-field */
+:is(input, select, textarea)[aria-invalid="true"] { border-color: var(--ir-color-danger); }
+.ir-error { display: block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--ir-color-danger); }
+.ir-stack > label + .ir-error { margin-top: calc(0.25rem - var(--ir-space-2)); } /* message collé à sa case */
+/* contraste élevé : on rend le dessin natif au système */
+@media (forced-colors: active) { input[type="checkbox"], input[type="radio"] { appearance: auto; } input[type="checkbox"]::before { content: none !important; } }
+@media (prefers-reduced-motion: reduce) { input:is([type="checkbox"], [type="radio"]) { transition: none; transform: none !important; } }
+
+/* Champ à étiquette flottante : le champ d'abord, puis son <label> */
+.ir-field {
+  --ir-field-accent: var(--ir-color-primary);
+  position: relative;
+}
+.ir-field:has(> [aria-invalid="true"]) { --ir-field-accent: var(--ir-color-danger); }
+.ir-field > :is(input, select, textarea) {
+  padding: 0.8rem 0.85rem;
+  border-radius: 0.75rem;
+  background-color: transparent;
+}
+.ir-field > :is(input, select, textarea):focus { border-color: var(--ir-field-accent); outline: 2px solid var(--ir-field-accent); outline-offset: -1px; }
+.ir-field > label {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.6rem;
+  padding: 0 0.3rem;
+  color: var(--ir-color-muted);
+  pointer-events: none;
+  transition: top 0.15s, font-size 0.15s;
+}
+.ir-field > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label,
+.ir-field > select + label,
+.ir-field > input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"], [type="file"]) + label {
+  top: -0.6rem;
+  font-size: 0.75rem;
+  background: var(--ir-field-bg, var(--ir-color-bg));
+}
+.ir-field > :is(input, select, textarea):focus + label { color: var(--ir-color-text); font-weight: 600; }
+.ir-field > small { display: block; margin-top: 0.25rem; color: var(--ir-color-danger); }
+
+/* variante remplie : trait en bas et fond teinté au focus */
+.ir-field-filled > :is(input, select, textarea) {
+  padding: 1.4rem 0.75rem 0.35rem;
+  border-width: 0 0 2px;
+  background: var(--ir-field-fill, light-dark(#eceef2, #1f2937)) linear-gradient(var(--ir-field-accent), var(--ir-field-accent)) center bottom / 0 3px no-repeat border-box;
+  transition: background-size 0.25s, background-color 0.25s;
+}
+.ir-field-filled > :is(input, select, textarea):focus {
+  background-color: color-mix(in srgb, var(--ir-color-primary) 14%, var(--ir-color-bg));
+  background-size: 100% 3px;
+  outline-color: transparent; /* le trait du bas suffit ; reste visible en contraste élevé */
+}
+.ir-field-filled > label { left: 0.45rem; }
+.ir-field-filled > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label,
+.ir-field-filled > select + label,
+.ir-field-filled > input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"], [type="file"]) + label {
+  top: 0.2rem;
+  background: none;
+}
+@media (prefers-reduced-motion: reduce) { .ir-field > label, .ir-field > :is(input, select, textarea) { transition: none; } }
+
+/* interrupteur clair/sombre (fonctionne avec ../js/irisee.js) */
+.ir-theme-toggle {
+  --ir-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>');
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 3.75rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border: 2px solid var(--ir-color-field-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ir-color-text);
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+}
+.ir-theme-toggle::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  background: currentColor;
+  -webkit-mask: var(--ir-icon) center / contain no-repeat;
+  mask: var(--ir-icon) center / contain no-repeat;
+  transition: transform 0.25s;
+}
+.ir-theme-toggle[aria-pressed="true"] {
+  --ir-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>');
+  border-color: var(--ir-color-primary);
+  background: var(--ir-color-primary);
+  color: var(--ir-color-on-primary);
+}
+.ir-theme-toggle[aria-pressed="true"]::before { transform: translateX(1.6rem); }
+.ir-theme-toggle:hover { transform: scale(1.06); }
+.ir-theme-toggle:active { transform: scale(0.95); }
+@media (forced-colors: active) { .ir-theme-toggle::before { forced-color-adjust: none; background: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .ir-theme-toggle, .ir-theme-toggle::before { transition: none; } .ir-theme-toggle:is(:hover, :active) { transform: none; } }
+
+.ir-card {
+  --ir-card-bg: var(--ir-color-surface); /* en clair, l'ombre suffit à détacher la carte */
+  --ir-field-bg: var(--ir-card-bg); /* fond de l'étiquette posée sur la bordure */
+  --ir-field-fill: light-dark(#eceef2, #111827); /* le champ rempli se détache de la carte */
+  background: var(--ir-card-bg);
+  box-shadow: 0 6px 16px light-dark(rgb(0 0 0 / 0.12), transparent); /* ombre en clair */
+  overflow: hidden;
+  padding: var(--ir-space-2);
+  border: 1px solid var(--ir-color-border);
+  border-radius: 1.25rem;
+}
+.ir-card > :first-child { margin-top: 0; }
+.ir-card > :last-child { margin-bottom: 0; }
+/* carte avec image : ombre aussi en sombre */
+.ir-card:has(> .ir-card-img) {
+  --ir-field-fill: light-dark(#fff, #111827);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+}
+/* image en tête, bord à bord : premier enfant de la carte */
+.ir-card > .ir-card-img {
+  display: block;
+  width: calc(100% + 2 * var(--ir-space-2));
+  max-width: none;
+  height: 10rem;
+  object-fit: cover;
+  margin: calc(-1 * var(--ir-space-2)) calc(-1 * var(--ir-space-2)) var(--ir-space-2);
+}
+
+/* par défaut : trait court sous le lien */
+.ir-navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem var(--ir-space-2);
+  padding: 0.75rem var(--ir-space-2);
+  background: var(--ir-color-surface); /* comme les cartes */
+  border-bottom: 1px solid var(--ir-color-border);
+}
+.ir-navbar > strong { font-size: 1.25rem; }
+.ir-navbar ul { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.ir-navbar ul a {
+  position: relative;
+  display: block;
+  padding: 0.35rem 0.9rem;
+  color: var(--ir-color-muted);
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+.ir-navbar ul a:hover { color: var(--ir-color-text); }
+.ir-navbar ul a[aria-current="page"] { color: var(--ir-color-text); font-weight: 600; }
+.ir-navbar ul a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ir-color-primary);
+  transform: translateX(-50%);
+  transition: width 0.2s;
+}
+.ir-navbar ul a:hover::after,
+.ir-navbar ul a[aria-current="page"]::after { width: 2.25rem; }
+/* la navigation de la page reste en haut au défilement (pas celles placées ailleurs, comme les exemples).
+   C'est le <header> qu'on colle : un nav seul dans son header ne pourrait pas en sortir. */
+body > header:has(> .ir-navbar), body > .ir-navbar { position: sticky; top: 0; z-index: 10; }
+body > header:has(> .ir-navbar-floating), body > .ir-navbar-floating { top: var(--ir-space-1); }
+html:has(body > header > .ir-navbar, body > .ir-navbar) { scroll-padding-top: 5rem; } /* les ancres ne passent pas dessous */
+/* variante : barre flottante */
+.ir-navbar-floating {
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  border: 1px solid var(--ir-color-border);
+  border-radius: 2rem;
+  background: var(--ir-color-surface);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+}
+.ir-navbar-floating ul a { border-radius: 999px; }
+.ir-navbar-floating ul a::after { content: none; }
+.ir-navbar-floating ul a:hover { background: color-mix(in srgb, var(--ir-color-primary) 16%, transparent); }
+.ir-navbar-floating ul a[aria-current="page"] { background: var(--ir-color-primary); color: var(--ir-color-on-primary); }
+@media (prefers-reduced-motion: reduce) { .ir-navbar ul a, .ir-navbar ul a::after { transition: none; } }
+
+/* menu mobile : volet depuis la gauche (fonctionne avec ../js/irisee.js, sinon la liste reste visible) */
+.ir-menu-toggle { display: none; }
+@media (max-width: 40rem) {
+  .ir-navbar:has(> .ir-menu-toggle[aria-expanded]) > strong { margin-right: auto; }
+  .ir-menu-toggle[aria-expanded] {
+    display: inline-flex;
+    order: 1;
+    position: relative;
+    z-index: 21;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ir-color-text);
+    cursor: pointer;
+  }
+  .ir-menu-toggle:hover { background: color-mix(in srgb, var(--ir-color-primary) 16%, transparent); }
+  .ir-menu-toggle span, .ir-menu-toggle span::before, .ir-menu-toggle span::after { display: block; width: 1.2rem; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s, background-color 0.3s; }
+  .ir-menu-toggle span { position: relative; }
+  .ir-menu-toggle span::before, .ir-menu-toggle span::after { content: ""; position: absolute; left: 0; }
+  .ir-menu-toggle span::before { transform: translateY(-6px); }
+  .ir-menu-toggle span::after { transform: translateY(6px); }
+  .ir-menu-toggle[aria-expanded="true"] span { background: transparent; }
+  .ir-menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+  .ir-menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+  .ir-menu-toggle[aria-expanded] ~ ul {
+    position: fixed;
+    z-index: 20;
+    inset: 0 auto 0 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: min(75%, 20rem);
+    padding: 4.5rem 0.75rem 1rem;
+    overflow-y: auto;
+    border-radius: 0 1.25rem 1.25rem 0;
+    background: var(--ir-color-surface);
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4);
+  }
+  .ir-menu-toggle[aria-expanded="false"] ~ ul { translate: -100% 0; visibility: hidden; box-shadow: none; }
+  .ir-menu-toggle[data-ir-ready] ~ ul { transition: translate 0.3s, visibility 0.3s; }
+  .ir-menu-toggle[aria-expanded] ~ ul a { border-radius: 999px; }
+  .ir-menu-toggle[aria-expanded] ~ ul a::after { content: none; }
+  .ir-menu-toggle[aria-expanded] ~ ul a:hover { background: color-mix(in srgb, var(--ir-color-primary) 16%, transparent); }
+  .ir-menu-toggle[aria-expanded] ~ ul a[aria-current="page"] { background: var(--ir-color-primary); color: var(--ir-color-on-primary); }
+}
+@media (forced-colors: active) { .ir-menu-toggle span, .ir-menu-toggle span::before, .ir-menu-toggle span::after { forced-color-adjust: none; background: CanvasText; } .ir-menu-toggle[aria-expanded="true"] span { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ir-menu-toggle span, .ir-menu-toggle span::before, .ir-menu-toggle span::after, .ir-menu-toggle ~ ul { transition: none !important; } }
+
+.ir-alert {
+  --ir-alert-color: var(--ir-color-info);
+  --ir-alert-on: light-dark(#fff, #111827); /* symbole posé sur la couleur */
+  --ir-alert-icon: "i";
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--ir-space-2);
+  padding: var(--ir-space-2) var(--ir-space-2) var(--ir-space-2) 3.25rem;
+  border: 1px solid var(--ir-color-border);
+  border-radius: 0.75rem;
+  background: light-dark(#fff, #1f2937);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+}
+.ir-alert > :last-child { margin-bottom: 0; }
+/* pastille : icône automatique, ou élément .ir-alert-icon d'une bibliothèque d'icônes */
+.ir-alert::before,
+.ir-alert > .ir-alert-icon {
+  position: absolute;
+  top: calc(var(--ir-space-2) + 0.05rem);
+  left: var(--ir-space-2);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ir-alert-color);
+  color: var(--ir-alert-on);
+  font-size: 0.875rem;
+}
+/* pas de font-weight sur .ir-alert-icon : certaines polices d'icônes en dépendent */
+.ir-alert::before {
+  content: var(--ir-alert-icon);
+  content: var(--ir-alert-icon) / ""; /* masquée aux lecteurs d'écran */
+  font-weight: 700;
+}
+.ir-alert:has(> .ir-alert-icon)::before { content: none; }
+.ir-alert > svg.ir-alert-icon { padding: 0.25rem; fill: currentColor; }
+.ir-alert::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--ir-alert-color); }
+.ir-alert-success { --ir-alert-color: var(--ir-color-success); --ir-alert-on: #111827; --ir-alert-icon: "✓"; }
+.ir-alert-warning { --ir-alert-color: var(--ir-color-warning); --ir-alert-on: #111827; --ir-alert-icon: "!"; }
+.ir-alert-danger { --ir-alert-color: var(--ir-color-error); --ir-alert-icon: "✕"; }
+
+/* croix de fermeture (fonctionne avec ../js/irisee.js) */
+.ir-alert:has(> .ir-alert-close) { padding-right: 3.25rem; }
+.ir-alert-close, .ir-modal-close {
+  --ir-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="black" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>');
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ir-color-muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.3s;
+}
+.ir-alert-close::before, .ir-modal-close::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--ir-icon) center / contain no-repeat;
+  mask: var(--ir-icon) center / contain no-repeat;
+}
+.ir-alert-close:hover, .ir-modal-close:hover { color: var(--ir-color-text); background: color-mix(in srgb, var(--ir-color-primary) 16%, transparent); transform: rotate(90deg); }
+@media (forced-colors: active) { .ir-alert-close::before, .ir-modal-close::before { forced-color-adjust: none; background: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .ir-alert-close, .ir-modal-close { transition: none; } .ir-alert-close:hover, .ir-modal-close:hover { transform: none; } }
+
+/* fenêtre modale : <dialog> natif, ouvert par ../js/irisee.js */
+.ir-modal {
+  width: min(24rem, 100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--ir-color-border);
+  border-radius: 1.25rem;
+  background: var(--ir-color-surface);
+  color: var(--ir-color-text);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  --ir-field-bg: var(--ir-color-surface);
+}
+.ir-modal::backdrop { background: rgb(0 0 0 / 0.45); }
+.ir-modal[open] { animation: ir-modal-in 0.25s ease-out; }
+@keyframes ir-modal-in { from { opacity: 0; transform: scale(0.95); } }
+.ir-modal h2 { margin: 0 2.5rem 0.75rem 0; font-size: 1.25rem; }
+.ir-modal > :last-child { margin-bottom: 0; }
+.ir-modal > form:first-child { margin: 0; }
+.ir-modal .ir-modal-close { top: 0.75rem; translate: none; }
+.ir-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ir-space-1); margin-top: 1.25rem; }
+html:has(.ir-modal:modal) { overflow: hidden; } /* la page ne défile pas derrière */
+@media (prefers-reduced-motion: reduce) { .ir-modal[open] { animation: none; } }
+
+.ir-table-wrap { overflow-x: auto; margin-bottom: var(--ir-space-2); }
+/* par défaut : trait court sous les titres, comme la navigation */
+.ir-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.ir-table caption { text-align: left; color: var(--ir-color-muted); margin-bottom: var(--ir-space-1); }
+.ir-table :is(th, td) { padding: 0.65rem 0.9rem; text-align: left; }
+.ir-table .ir-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ir-table thead th { position: relative; }
+.ir-table thead th::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0;
+  width: 2.25rem;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ir-color-primary);
+}
+.ir-table thead th.ir-num::after { left: auto; right: 0.9rem; }
+.ir-table tbody :is(th, td) { border-bottom: 1px solid var(--ir-color-border); }
+.ir-table tbody tr { transition: background-color 0.15s; }
+.ir-table tbody tr:hover { background: color-mix(in srgb, var(--ir-color-primary) 14%, transparent); }
+/* variante : lignes en pilules */
+.ir-table-pills { border-spacing: 0 0.5rem; }
+.ir-table-pills thead th { padding-block: 0; color: var(--ir-color-muted); font-size: 0.85rem; }
+.ir-table-pills thead th::after { content: none; }
+.ir-table-pills tbody :is(th, td) { border: 0; background: light-dark(#eceef2, #1f2937); transition: background-color 0.15s; }
+.ir-table-pills tbody tr > :first-child { border-radius: 999px 0 0 999px; padding-left: 1.25rem; }
+.ir-table-pills tbody tr > :last-child { border-radius: 0 999px 999px 0; padding-right: 1.25rem; }
+.ir-table-pills thead tr > :first-child { padding-left: 1.25rem; }
+.ir-table-pills thead tr > :last-child { padding-right: 1.25rem; }
+.ir-table-pills tbody tr:hover { background: none; }
+.ir-table-pills tbody tr:hover > * { background: color-mix(in srgb, var(--ir-color-primary) 16%, var(--ir-color-bg)); }
+/* tri (fonctionne avec ../js/irisee.js, qui ajoute le bouton dans chaque titre) */
+.ir-sort { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ir-num .ir-sort { flex-direction: row-reverse; }
+.ir-sort:hover { color: var(--ir-color-link); }
+.ir-sort::after { content: "↑"; content: "↑" / ""; width: 1em; opacity: 0; transition: transform 0.3s, opacity 0.2s; }
+.ir-sort:hover::after, .ir-sort:focus-visible::after { opacity: 0.6; }
+[aria-sort="ascending"] > .ir-sort::after, [aria-sort="descending"] > .ir-sort::after { opacity: 1; color: var(--ir-color-primary); }
+[aria-sort="descending"] > .ir-sort::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ir-sort::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ir-table tbody tr, .ir-table tbody :is(th, td) { transition: none; } }
+
+/* onglets (fonctionnent avec ../js/irisee.js, sinon liens ordinaires et contenus tous visibles) */
+/* par défaut : capsule avec curseur qui glisse */
+.ir-tabs { margin-bottom: var(--ir-space-2); }
+.ir-tablist { position: relative; display: flex; width: max-content; max-width: 100%; margin: 0 0 var(--ir-space-2); padding: 0.25rem; overflow-x: auto; list-style: none; border-radius: 999px; background: var(--ir-color-hover); }
+.ir-tablist a { position: relative; z-index: 1; display: block; padding: 0.45rem 1rem; border-radius: 999px; color: var(--ir-color-muted); white-space: nowrap; text-decoration: none; transition: color 0.2s; }
+.ir-tablist a:hover, .ir-tablist a[aria-selected="true"] { color: var(--ir-color-text); }
+.ir-tablist a[aria-selected="true"] { font-weight: 600; }
+.ir-tablist a:focus-visible { outline-offset: -3px; }
+.ir-tablist[role="tablist"]::before { content: ""; position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0; width: var(--ir-tab-w, 0); translate: var(--ir-tab-x, 0) 0; border-radius: 999px; background: light-dark(var(--ir-color-surface), var(--ir-color-border)); box-shadow: 0 2px 8px rgb(0 0 0 / 0.18); }
+.ir-tablist[data-ir-ready]::before, .ir-tablist[data-ir-ready]::after { transition: translate 0.3s, width 0.3s; }
+.ir-tabs [role="tabpanel"]:not([hidden]) { animation: ir-tab-in 0.25s; }
+.ir-tabs [role="tabpanel"] > :last-child { margin-bottom: 0; }
+@keyframes ir-tab-in { from { opacity: 0; } }
+/* variante : ligne complète avec trait qui glisse */
+.ir-tabs-line .ir-tablist { width: auto; padding: 0; border-bottom: 2px solid var(--ir-color-border); border-radius: 0; background: none; }
+.ir-tabs-line .ir-tablist::before { content: none; }
+.ir-tabs-line .ir-tablist[role="tablist"]::after { content: ""; position: absolute; bottom: 0; left: 0; width: var(--ir-tab-w, 0); height: 3px; translate: var(--ir-tab-x, 0) 0; border-radius: 999px; background: var(--ir-color-primary); }
+@media (forced-colors: active) { .ir-tablist a[aria-selected="true"] { text-decoration: underline; text-decoration-thickness: 3px; } }
+@media (prefers-reduced-motion: reduce) { .ir-tablist a, .ir-tablist::before, .ir-tablist::after { transition: none !important; } .ir-tabs [role="tabpanel"] { animation: none !important; } }
+
+/* formulaire par étapes (fonctionne avec ../js/irisee.js, sinon toutes les étapes se suivent) */
+.ir-steps { display: flex; margin: 0; padding: 0; list-style: none; counter-reset: ir-step; text-align: center; font-size: 0.875rem; color: var(--ir-color-muted); }
+.ir-steps li { flex: 1; position: relative; counter-increment: ir-step; }
+.ir-steps li::before { content: counter(ir-step); display: grid; place-items: center; position: relative; z-index: 1; width: 2rem; height: 2rem; margin: 0 auto 0.35rem; border: 2px solid var(--ir-color-border); border-radius: 50%; background: var(--ir-color-surface); font-weight: 600; transition: background-color 0.3s, border-color 0.3s; }
+.ir-steps li + li::after { content: ""; position: absolute; top: calc(1rem - 2px); right: 50%; width: 100%; height: 4px; background: var(--ir-color-border); transition: background-color 0.3s; }
+.ir-steps li[aria-current] { color: var(--ir-color-text); font-weight: 600; }
+.ir-steps li[aria-current]::before { border-color: var(--ir-color-primary); }
+.ir-steps li[data-ir-done]::before { content: "✓"; content: "✓" / "Terminée : "; border-color: var(--ir-color-primary); background: var(--ir-color-primary); color: var(--ir-color-on-primary); }
+.ir-steps li[data-ir-done]::after, .ir-steps li[aria-current]::after { background: var(--ir-color-primary); }
+.ir-step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ir-step > legend { float: left; width: 100%; padding: 0; font-size: 1.15rem; font-weight: 600; }
+.ir-step:focus { outline: none; } /* reçoit le focus pour être annoncée, ce n'est pas un contrôle */
+.ir-steps-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ir-space-1); }
+.ir-steps-actions [data-ir-prev] { margin-right: auto; }
+@media (prefers-reduced-motion: reduce) { .ir-steps li::before, .ir-steps li::after { transition: none; } }
+
+/* ===== Utilitaires(en dernier pour l'emporter sur les composants) ===== */
+.ir-text-center { text-align: center; }
+.ir-text-muted { color: var(--ir-color-muted); }
+/* espacements : .ir-{m|p}{côté}-{0 à 3}. !important : une classe posée exprès l'emporte sur le composant */
+.ir-m-0 { margin: 0 !important; } .ir-m-1 { margin: var(--ir-space-1) !important; } .ir-m-2 { margin: var(--ir-space-2) !important; } .ir-m-3 { margin: var(--ir-space-3) !important; }
+.ir-mt-0 { margin-top: 0 !important; } .ir-mt-1 { margin-top: var(--ir-space-1) !important; } .ir-mt-2 { margin-top: var(--ir-space-2) !important; } .ir-mt-3 { margin-top: var(--ir-space-3) !important; }
+.ir-mb-0 { margin-bottom: 0 !important; } .ir-mb-1 { margin-bottom: var(--ir-space-1) !important; } .ir-mb-2 { margin-bottom: var(--ir-space-2) !important; } .ir-mb-3 { margin-bottom: var(--ir-space-3) !important; }
+.ir-ml-0 { margin-left: 0 !important; } .ir-ml-1 { margin-left: var(--ir-space-1) !important; } .ir-ml-2 { margin-left: var(--ir-space-2) !important; } .ir-ml-3 { margin-left: var(--ir-space-3) !important; }
+.ir-mr-0 { margin-right: 0 !important; } .ir-mr-1 { margin-right: var(--ir-space-1) !important; } .ir-mr-2 { margin-right: var(--ir-space-2) !important; } .ir-mr-3 { margin-right: var(--ir-space-3) !important; }
+.ir-mx-0 { margin-inline: 0 !important; } .ir-mx-1 { margin-inline: var(--ir-space-1) !important; } .ir-mx-2 { margin-inline: var(--ir-space-2) !important; } .ir-mx-3 { margin-inline: var(--ir-space-3) !important; }
+.ir-my-0 { margin-block: 0 !important; } .ir-my-1 { margin-block: var(--ir-space-1) !important; } .ir-my-2 { margin-block: var(--ir-space-2) !important; } .ir-my-3 { margin-block: var(--ir-space-3) !important; }
+.ir-p-0 { padding: 0 !important; } .ir-p-1 { padding: var(--ir-space-1) !important; } .ir-p-2 { padding: var(--ir-space-2) !important; } .ir-p-3 { padding: var(--ir-space-3) !important; }
+.ir-pt-0 { padding-top: 0 !important; } .ir-pt-1 { padding-top: var(--ir-space-1) !important; } .ir-pt-2 { padding-top: var(--ir-space-2) !important; } .ir-pt-3 { padding-top: var(--ir-space-3) !important; }
+.ir-pb-0 { padding-bottom: 0 !important; } .ir-pb-1 { padding-bottom: var(--ir-space-1) !important; } .ir-pb-2 { padding-bottom: var(--ir-space-2) !important; } .ir-pb-3 { padding-bottom: var(--ir-space-3) !important; }
+.ir-pl-0 { padding-left: 0 !important; } .ir-pl-1 { padding-left: var(--ir-space-1) !important; } .ir-pl-2 { padding-left: var(--ir-space-2) !important; } .ir-pl-3 { padding-left: var(--ir-space-3) !important; }
+.ir-pr-0 { padding-right: 0 !important; } .ir-pr-1 { padding-right: var(--ir-space-1) !important; } .ir-pr-2 { padding-right: var(--ir-space-2) !important; } .ir-pr-3 { padding-right: var(--ir-space-3) !important; }
+.ir-px-0 { padding-inline: 0 !important; } .ir-px-1 { padding-inline: var(--ir-space-1) !important; } .ir-px-2 { padding-inline: var(--ir-space-2) !important; } .ir-px-3 { padding-inline: var(--ir-space-3) !important; }
+.ir-py-0 { padding-block: 0 !important; } .ir-py-1 { padding-block: var(--ir-space-1) !important; } .ir-py-2 { padding-block: var(--ir-space-2) !important; } .ir-py-3 { padding-block: var(--ir-space-3) !important; }
+.ir-mx-auto { margin-inline: auto !important; }
+.ir-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

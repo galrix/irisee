@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irisée CSS — démo des variantes</title>
+  <link rel="stylesheet" href="irisee.css">
+  <script src="../js/irisee.js"></script>
+</head>
+<body>
+  <header class="ir-mx-2 ir-mt-1">
+    <nav class="ir-navbar ir-navbar-floating" aria-label="Principale">
+      <strong>Irisée</strong>
+      <button type="button" class="ir-menu-toggle" data-ir-menu aria-label="Menu"><span></span></button>
+      <ul>
+        <li><a href="#" aria-current="page">Variantes</a></li>
+        <li><a href="#tableau">Tableau</a></li>
+        <li><a href="#formulaire">Formulaire</a></li>
+        <li><a href="index.html">Démo principale</a></li>
+      </ul>
+      <button type="button" class="ir-theme-toggle" data-ir-theme-toggle aria-label="Thème sombre"></button>
+    </nav>
+  </header>
+  <main class="ir-container">
+    <h1>Les variantes</h1>
+    <p class="ir-text-muted">Barre de navigation flottante, lignes en pilules, champs remplis, onglets à trait et boutons en contour.</p>
+
+    <h2>Boutons en contour</h2>
+    <div class="ir-row">
+      <button type="button" class="ir-btn ir-btn-outline">Principal</button>
+      <button type="button" class="ir-btn ir-btn-outline ir-btn-secondary">Secondaire</button>
+      <button type="button" class="ir-btn ir-btn-outline ir-btn-danger">Supprimer</button>
+      <button type="button" class="ir-btn ir-btn-outline" disabled>Désactivé</button>
+    </div>
+
+    <h2>Onglets à trait glissant</h2>
+    <div class="ir-tabs ir-tabs-line" data-ir-tabs>
+      <ul class="ir-tablist" aria-label="Réglages">
+        <li><a href="#onglet-profil">Profil</a></li>
+        <li><a href="#onglet-securite">Sécurité</a></li>
+        <li><a href="#onglet-alertes">Notifications</a></li>
+      </ul>
+      <div id="onglet-profil"><p>Votre nom et votre adresse e-mail.</p></div>
+      <div id="onglet-securite"><p>Mot de passe et connexions récentes.</p></div>
+      <div id="onglet-alertes"><p>Choisissez les messages que vous recevez.</p></div>
+    </div>
+
+    <h2 id="tableau">Tableau en pilules</h2>
+    <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Factures">
+      <table class="ir-table ir-table-pills" data-ir-sort>
+        <thead><tr><th scope="col">Numéro</th><th scope="col">Client</th><th scope="col">Date</th><th scope="col" class="ir-num">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>F-001</td><td>Exemple SARL</td><td>02/12/2026</td><td class="ir-num">120&nbsp;€</td></tr>
+          <tr><td>F-002</td><td>Société Test</td><td>09/12/2026</td><td class="ir-num">340&nbsp;€</td></tr>
+          <tr><td>F-003</td><td>Atelier Démo</td><td>15/01/2027</td><td class="ir-num">1&nbsp;200,50&nbsp;€</td></tr>
+          <tr><td>F-004</td><td>Épicerie Nord</td><td>28/11/2026</td><td class="ir-num">90&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="formulaire">Champs remplis</h2>
+    <form class="ir-stack ir-card" onsubmit="return false" data-ir-validate>
+      <div class="ir-field ir-field-filled">
+        <input id="nom" type="text" autocomplete="name" placeholder=" " required>
+        <label for="nom">Nom</label>
+      </div>
+      <div class="ir-field ir-field-filled">
+        <input id="mail" type="email" autocomplete="email" placeholder=" " required>
+        <label for="mail">Adresse e-mail</label>
+      </div>
+      <div class="ir-field ir-field-filled">
+        <select id="sujet">
+          <option>Question</option>
+          <option>Bug</option>
+        </select>
+        <label for="sujet">Sujet</label>
+      </div>
+      <div class="ir-field ir-field-filled">
+        <textarea id="message" rows="3" placeholder=" " required></textarea>
+        <label for="message">Message</label>
+      </div>
+      <div><button class="ir-btn">Envoyer</button></div>
+    </form>
+  </main>
+</body>
+</html>

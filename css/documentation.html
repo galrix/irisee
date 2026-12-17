@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irisée CSS — documentation</title>
+  <!-- Bootstrap Icons : seulement pour l'exemple d'icône externe (connexion requise) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="irisee.css">
+  <style>
+    /* mise en forme propre à la documentation */
+    pre { overflow-x: auto; padding: var(--ir-space-2); border: 1px solid var(--ir-color-border); border-radius: var(--ir-radius); background: var(--ir-color-hover); font-size: 0.875rem; }
+    /* commentaires du code : verts et en italique, pour les séparer du HTML */
+    .commentaire { font-style: italic; color: light-dark(#166534, #86efac); }
+    .exemple { margin-bottom: var(--ir-space-1); }
+    .panneau { padding: var(--ir-space-2); border: 1px solid var(--ir-color-border); border-radius: var(--ir-radius); background: var(--ir-color-bg); color: var(--ir-color-text); }
+    .cadre > * { outline: 1px dashed var(--ir-color-field-border); outline-offset: 2px; }
+    section { margin-bottom: var(--ir-space-3); }
+    .telephone { width: 20rem; max-width: 100%; height: 22rem; border: 2px solid var(--ir-color-field-border); border-radius: 1.5rem; }
+    /* exemples d'espacement */
+    :is(.paddings, .marges) .ir-row { align-items: flex-start; gap: var(--ir-space-2); }
+    .paddings .ir-row > div, .marges .ir-row > div > div { border: 2px solid var(--ir-color-primary); background: color-mix(in srgb, var(--ir-color-primary) 14%, var(--ir-color-bg)); }
+    .paddings span { display: block; outline: 1px dashed var(--ir-color-field-border); white-space: nowrap; }
+    .marges .ir-row > div { display: flow-root; border: 1px dashed var(--ir-color-field-border); background: repeating-linear-gradient(45deg, transparent 0 6px, var(--ir-color-border) 6px 8px); }
+    /* schéma du conteneur : le cadre plein est l'écran, les zones hachurées sont les marges */
+    figure { margin: 0 0 var(--ir-space-2); }
+    .ecran { display: grid; grid-template-columns: 1fr 3fr 1fr; margin-top: var(--ir-space-1); border: 2px solid var(--ir-color-field-border); border-radius: var(--ir-radius); overflow: hidden; text-align: center; }
+    .ecran > * { padding: var(--ir-space-2) 0.25rem; }
+    .ecran > span { color: var(--ir-color-muted); font-size: 0.8rem; align-content: center; background: repeating-linear-gradient(45deg, transparent 0 6px, var(--ir-color-border) 6px 8px); }
+    .ecran > div { border-inline: 2px dashed var(--ir-color-primary); background: color-mix(in srgb, var(--ir-color-primary) 16%, transparent); }
+    .ecran.petit { grid-template-columns: 2.75rem 1fr 2.75rem; }
+  </style>
+  <script src="../js/irisee.js"></script>
+</head>
+<body>
+<main class="ir-container">
+  <h1>Irisée CSS</h1>
+  <p>Toutes les classes commencent par <code>ir-</code> et les variables par <code>--ir-</code>.</p>
+  <p class="ir-text-muted">Chaque exemple montre le rendu, puis le code HTML à écrire.</p>
+  <nav aria-label="Sommaire">
+    <ul>
+      <li><a href="#installation">Installation et thèmes</a></li>
+      <li><a href="#javascript">JavaScript : avec ou sans irisee.js</a></li>
+      <li><a href="#base">Éléments de base</a></li>
+      <li><a href="#mise-en-page">Mise en page</a></li>
+      <li><a href="#boutons">Boutons</a></li>
+      <li><a href="#cartes">Cartes</a></li>
+      <li><a href="#alertes">Alertes</a></li>
+      <li><a href="#icones">Icônes externes</a></li>
+      <li><a href="#fermeture">Alerte fermable</a></li>
+      <li><a href="#navigation">Navigation</a></li>
+      <li><a href="#menu-mobile">Menu mobile</a></li>
+      <li><a href="#modale">Fenêtre modale</a></li>
+      <li><a href="#tableaux">Tableaux</a></li>
+      <li><a href="#tri">Tri de tableau</a></li>
+      <li><a href="#onglets">Onglets</a></li>
+      <li><a href="#formulaires">Formulaires</a></li>
+      <li><a href="#theme">Bouton clair/sombre</a></li>
+      <li><a href="#validation">Erreurs de formulaire</a></li>
+      <li><a href="#etapes">Formulaire par étapes</a></li>
+      <li><a href="#utilitaires">Utilitaires</a></li>
+      <li><a href="#bootstrap">Utilisation avec Bootstrap</a></li>
+    </ul>
+  </nav>
+
+  <section id="installation">
+    <h2>Installation et thèmes</h2>
+    <p>Ajoutez la feuille de style dans le <code>&lt;head&gt;</code> :</p>
+    <pre><code>&lt;link rel="stylesheet" href="irisee.css"&gt;</code></pre>
+    <p>Le thème suit le réglage du système. Pour le forcer :</p>
+    <pre><code>&lt;html data-theme="dark"&gt;   &lt;!-- ou "light" --&gt;</code></pre>
+    <p>Pour changer les couleurs, redéfinissez les variables dans votre CSS, chargé après le framework. <code>light-dark(clair, sombre)</code> donne une valeur par thème : vive en clair, plus pâle en sombre.</p>
+    <pre><code>:root { --ir-color-info: light-dark(#7c3aed, #c4b5fd); }</code></pre>
+    <p><code>--ir-color-surface</code> est le fond des cartes, de la barre de navigation, du menu mobile et de la fenêtre modale ; <code>--ir-color-bg</code> est celui de la page. La barre flottante la suit aussi ; les alertes gardent leur propre fond, un peu plus clair en sombre.</p>
+    <pre><code>:root { --ir-color-surface: light-dark(#fffaf0, #2a2118); }</code></pre>
+    <p>Navigateurs requis : versions de 2024 ou plus récentes (<code>light-dark()</code>).</p>
+  </section>
+
+  <section id="javascript">
+    <h2>JavaScript : avec ou sans irisee.js</h2>
+    <p>Le style fonctionne avec le CSS seul. <code>js/irisee.js</code> ajoute les comportements ci-dessous. <strong>Si vous ne l'utilisez pas, toute cette partie JavaScript est à écrire vous-même</strong> pour les fonctions dont vous avez besoin.</p>
+    <p>Pour l'utiliser, chargez-le dans le <code>&lt;head&gt;</code>, sans <code>defer</code> (adaptez le chemin) :</p>
+    <pre>&lt;script src="js/irisee.js"&gt;&lt;/script&gt;</pre>
+    <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Fonctions JavaScript">
+      <table class="ir-table">
+        <thead><tr><th scope="col">Fonction</th><th scope="col">Sans irisee.js</th><th scope="col">À faire vous-même</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bouton clair/sombre (<a href="#theme">voir</a>)</th><td>L'interrupteur est affiché mais ne fait rien.</td><td>Changer <code>data-theme</code> (<code>light</code> ou <code>dark</code>) sur <code>&lt;html&gt;</code>, mettre à jour <code>aria-pressed</code> sur le bouton et mémoriser le choix.</td></tr>
+          <tr><th scope="row">Erreurs de formulaire (<a href="#validation">voir</a>)</th><td>Le navigateur affiche ses propres bulles.</td><td>Pour des messages sous les champs : bloquer la bulle, poser <code>aria-invalid="true"</code> sur le champ, ajouter un <code>&lt;small class="ir-error"&gt;</code> relié par <code>aria-describedby</code>, puis les retirer une fois la saisie correcte.</td></tr>
+          <tr><th scope="row">Tri de tableau (<a href="#tri">voir</a>)</th><td>Le tableau s'affiche normalement, sans tri.</td><td>Rendre les titres cliquables, réordonner les lignes et indiquer le sens avec <code>aria-sort</code>.</td></tr>
+          <tr><th scope="row">Onglets (<a href="#onglets">voir</a>)</th><td>Les liens et tous les contenus sont visibles.</td><td>Masquer les contenus inactifs, gérer le clic et les flèches du clavier, poser les rôles <code>tablist</code>, <code>tab</code>, <code>tabpanel</code> et <code>aria-selected</code>. Pour le curseur, définir <code>--ir-tab-x</code> et <code>--ir-tab-w</code> sur la liste.</td></tr>
+          <tr><th scope="row">Formulaire par étapes (<a href="#etapes">voir</a>)</th><td>Toutes les étapes se suivent sur un seul écran, et le formulaire s'envoie.</td><td>Afficher une étape à la fois, vérifier ses champs avant d'avancer, et poser <code>aria-current="step"</code> et <code>data-ir-done</code> sur la liste <code>.ir-steps</code>.</td></tr>
+          <tr><th scope="row">Alertes fermables (<a href="#fermeture">voir</a>)</th><td>La croix est affichée mais ne ferme rien.</td><td>Retirer l'élément <code>.ir-alert</code> au clic sur la croix.</td></tr>
+          <tr><th scope="row">Menu mobile (<a href="#menu-mobile">voir</a>)</th><td>Le bouton reste caché et les liens restent visibles.</td><td>Pour avoir le volet : poser <code>aria-expanded="false"</code> sur le bouton au chargement, l'inverser au clic et refermer avec Échap ou un clic à côté. Pour le glissement, ajouter aussi <code>data-ir-ready</code> après le premier affichage.</td></tr>
+          <tr><th scope="row">Fenêtre modale (<a href="#modale">voir</a>)</th><td>La croix, les boutons et Échap ferment toujours.</td><td>Ouvrir avec <code>showModal()</code>. <strong>Le clic sur le fond ne ferme plus la fenêtre</strong> si vous ne le programmez pas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="base">
+    <h2>Éléments de base</h2>
+    <p>Ces éléments sont stylés sans aucune classe.</p>
+    <div class="exemple themes">
+      <h2>Titre de section</h2>
+      <p>Un texte avec <a href="#base">un lien</a>.</p>
+      <p class="ir-row">
+        <label><input type="checkbox" checked> Cochée</label>
+        <label><input type="checkbox"> Décochée</label>
+        <label><input type="checkbox" disabled> Désactivée</label>
+      </p>
+      <p class="ir-row">
+        <label><input type="radio" name="profil" checked> Particulier</label>
+        <label><input type="radio" name="profil"> Entreprise</label>
+      </p>
+      <input type="text" aria-label="Recherche" placeholder="Champ sans .ir-field">
+      <hr>
+      <p>Texte après une ligne de séparation.</p>
+    </div>
+  </section>
+
+  <section id="mise-en-page">
+    <h2>Mise en page</h2>
+    <p>Les pointillés ne servent qu'à montrer les limites dans cette documentation.</p>
+
+    <h3><code>.ir-container</code> : centrer le contenu</h3>
+    <p>Sans lui, le texte s'étale sur toute la largeur de l'écran. Avec lui, le contenu ne dépasse jamais 70rem (environ 1120&nbsp;px), reste au centre et garde une marge de chaque côté. En général, un par page ou par grande zone.</p>
+    <div aria-label="Schéma de .ir-container">
+      <figure>
+        <figcaption><strong>Grand écran</strong> : le contenu s'arrête à 70rem, les marges grandissent</figcaption>
+        <div class="ecran" style="max-width: 100%">
+          <span>marge</span>
+          <div>Votre contenu, dans <code>.ir-container</code></div>
+          <span>marge</span>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><strong>Téléphone</strong> : le contenu prend la largeur, avec de petites marges</figcaption>
+        <div class="ecran petit" style="max-width: 16rem">
+          <span>marge</span>
+          <div>Votre contenu, dans <code>.ir-container</code></div>
+          <span>marge</span>
+        </div>
+      </figure>
+    </div>
+    <pre>&lt;main class="ir-container"&gt;
+  &lt;p&gt;Contenu de la page.&lt;/p&gt;
+&lt;/main&gt;</pre>
+
+    <h3><code>.ir-grid</code> : colonnes adaptatives</h3>
+    <p>Autant de colonnes que la largeur le permet (au moins 16rem chacune), puis une seule sur mobile.</p>
+    <div class="exemple cadre">
+      <div class="ir-grid">
+        <div class="ir-card">Colonne 1</div>
+        <div class="ir-card">Colonne 2</div>
+        <div class="ir-card">Colonne 3</div>
+      </div>
+    </div>
+
+    <h3><code>.ir-row</code> : aligner en ligne</h3>
+    <p>Les éléments se suivent, centrés verticalement, et passent à la ligne s'ils manquent de place.</p>
+    <div class="exemple cadre">
+      <div class="ir-row">
+        <button class="ir-btn">Enregistrer</button>
+        <button class="ir-btn ir-btn-outline">Annuler</button>
+        <span class="ir-text-muted">Dernière sauvegarde à 10 h</span>
+      </div>
+    </div>
+
+    <h3><code>.ir-stack</code> : empiler</h3>
+    <p>Les éléments sont les uns sous les autres, avec un espace régulier.</p>
+    <div class="exemple cadre">
+      <div class="ir-stack">
+        <div class="ir-card">Premier</div>
+        <div class="ir-card">Deuxième</div>
+        <div class="ir-card">Troisième</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boutons">
+    <h2>Boutons</h2>
+    <p><code>.ir-btn</code> est le bouton principal. <code>.ir-btn-secondary</code> et <code>.ir-btn-danger</code> changent la couleur ; <code>.ir-btn-outline</code> se combine avec elles. Au survol le bouton grossit, au clic il rétrécit.</p>
+    <div class="exemple themes">
+      <div class="ir-row">
+        <button class="ir-btn">Principal</button>
+        <button class="ir-btn ir-btn-outline">Contour</button>
+        <button class="ir-btn ir-btn-secondary">Secondaire</button>
+        <button class="ir-btn ir-btn-outline ir-btn-secondary">Secondaire</button>
+        <button class="ir-btn ir-btn-danger">Supprimer</button>
+        <button class="ir-btn ir-btn-outline ir-btn-danger">Retirer</button>
+        <button class="ir-btn" disabled>Désactivé</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cartes">
+    <h2>Cartes</h2>
+    <p><code>.ir-card</code> est la carte simple : un contour fin, sans effet au survol.</p>
+    <div class="exemple themes">
+      <div class="ir-stack">
+        <article class="ir-card">
+          <h3>Carte simple</h3>
+          <p>Contour fin, sans effet au survol.</p>
+        </article>
+      </div>
+    </div>
+
+    <p>Avec image (pour un article par exemple) : placez <code>.ir-card-img</code> en premier dans la carte : elle prend alors un fond et une ombre. Donnez un texte <code>alt</code> à l'image si elle apporte une information.</p>
+    <div class="exemple themes">
+      <div class="ir-stack">
+        <article class="ir-card">
+          <img class="ir-card-img" src="exemple-article.svg" alt="">
+          <h3>Article</h3>
+          <p>Carte avec image.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="alertes">
+    <h2>Alertes</h2>
+    <p>L'icône est ajoutée automatiquement. Gardez un titre en texte : l'icône n'est pas lue par les lecteurs d'écran.</p>
+    <div class="exemple themes">
+      <div class="ir-alert">
+        <strong>Information</strong><br>Une mise à jour est disponible.
+      </div>
+      <div class="ir-alert ir-alert-success">
+        <strong>Succès</strong><br>Vos changements sont enregistrés.
+      </div>
+      <div class="ir-alert ir-alert-warning">
+        <strong>Attention</strong><br>Votre session expire bientôt.
+      </div>
+      <div class="ir-alert ir-alert-danger">
+        <strong>Erreur</strong><br>L'envoi a échoué.
+      </div>
+    </div>
+    <p>Changer le symbole d'une alerte :</p>
+    <div class="exemple themes">
+      <div class="ir-alert" style="--ir-alert-icon: '★'">
+        <strong>Nouveauté</strong><br>Symbole personnalisé.
+      </div>
+    </div>
+  </section>
+
+  <section id="fermeture">
+    <h3>Alerte fermable (JavaScript)</h3>
+    <p>Ajoutez ce bouton à la fin de l'alerte et chargez <code>js/irisee.js</code> (voir <a href="#theme">Bouton clair/sombre</a>). Au clic, l'alerte s'efface. Elle revient au rechargement de la page.</p>
+    <div class="exemple themes">
+      <div class="ir-alert ir-alert-success" role="status">
+        <strong>Succès</strong><br>Vos changements sont enregistrés.
+        <button type="button" class="ir-alert-close" data-ir-close aria-label="Fermer"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="icones">
+    <h2>Icônes externes</h2>
+    <p>Ajoutez la classe <code>ir-alert-icon</code> à un enfant direct de <code>.ir-alert</code> : il remplace l'icône automatique et prend la couleur de l'alerte.</p>
+
+    <h3>SVG dans la page</h3>
+    <div class="exemple themes">
+      <div class="ir-alert ir-alert-success">
+        <svg class="ir-alert-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
+        <strong>Favori</strong><br>Icône SVG « star-fill » de Bootstrap Icons (licence MIT).
+      </div>
+    </div>
+
+    <h3>Bootstrap Icons (police)</h3>
+    <p>Chargez d'abord la bibliothèque :</p>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"&gt;</code></pre>
+    <div class="exemple themes">
+      <div class="ir-alert ir-alert-warning">
+        <i class="ir-alert-icon bi bi-bell-fill" aria-hidden="true"></i>
+        <strong>Rappel</strong><br>Votre session expire bientôt.
+      </div>
+    </div>
+
+    <h3>Font Awesome et autres polices</h3>
+    <p>Même principe, après avoir chargé la bibliothèque (pas de rendu ici) :</p>
+    <pre><code>&lt;i class="ir-alert-icon fa-solid fa-bell" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
+  </section>
+
+  <section id="navigation">
+    <h2>Navigation</h2>
+    <p>Marquez la page courante avec <code>aria-current="page"</code>. Le bouton à droite est facultatif. Pour que la barre aille jusqu'aux bords de l'écran, placez-la en dehors de <code>.ir-container</code>. Si la barre (ou son <code>&lt;header&gt;</code>) est un enfant direct de <code>&lt;body&gt;</code>, elle reste en haut de l'écran au défilement.</p>
+    <h3><code>.ir-navbar</code> : soulignement (par défaut)</h3>
+    <div class="exemple themes large">
+      <nav class="ir-navbar" aria-label="Exemple soulignement">
+        <strong>Mon site</strong>
+        <!-- Les liens ; aria-current indique la page affichée -->
+        <ul>
+          <li><a href="#navigation" aria-current="page">Accueil</a></li>
+          <li><a href="#navigation">Articles</a></li>
+          <li><a href="#navigation">Contact</a></li>
+        </ul>
+        <button class="ir-btn">Connexion</button>
+      </nav>
+    </div>
+
+    <h3><code>.ir-navbar-floating</code> : barre flottante</h3>
+    <p>Ajoutez cette classe à <code>.ir-navbar</code>.</p>
+    <div class="exemple themes large">
+      <nav class="ir-navbar ir-navbar-floating" aria-label="Exemple barre flottante">
+        <strong>Mon site</strong>
+        <!-- Les liens ; aria-current indique la page affichée -->
+        <ul>
+          <li><a href="#navigation" aria-current="page">Accueil</a></li>
+          <li><a href="#navigation">Articles</a></li>
+          <li><a href="#navigation">Contact</a></li>
+        </ul>
+        <button class="ir-btn">Connexion</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="menu-mobile">
+    <h3>Menu mobile (JavaScript)</h3>
+    <p>Placez le bouton <strong>juste avant</strong> la liste <code>&lt;ul&gt;</code> et chargez <code>js/irisee.js</code>. Sous 40rem de largeur (640&nbsp;px), la liste devient un volet ; au-delà, rien ne change. Sans JavaScript, la liste reste visible.</p>
+    <p>Essayez dans ces deux écrans de téléphone :</p>
+    <div class="ir-row">
+      <iframe class="telephone" src="exemple-menu.html#light" title="Menu mobile, thème clair"></iframe>
+      <iframe class="telephone" src="exemple-menu.html#dark" title="Menu mobile, thème sombre"></iframe>
+    </div>
+    <pre>&lt;nav class="ir-navbar"&gt;
+  &lt;strong&gt;Mon site&lt;/strong&gt;
+  &lt;button type="button" class="ir-menu-toggle" data-ir-menu aria-label="Menu"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/articles"&gt;Articles&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+  </section>
+
+  <section id="modale">
+    <h3>Fenêtre modale (JavaScript)</h3>
+    <p>Un <code>&lt;dialog class="ir-modal"&gt;</code> et un bouton avec <code>data-ir-open="son-id"</code>, avec <code>js/irisee.js</code> chargé. La croix et les boutons placés dans un <code>&lt;form method="dialog"&gt;</code> ferment la fenêtre ; la touche Échap et un clic sur le fond aussi.</p>
+    <div class="exemple themes">
+      <!-- Le bouton qui ouvre la fenêtre (même valeur que son id) -->
+      <button type="button" class="ir-btn" data-ir-open="supprimer">Ouvrir la fenêtre</button>
+      <!-- La fenêtre, fermée au départ -->
+      <dialog class="ir-modal" id="supprimer" aria-labelledby="supprimer-titre">
+        <!-- La croix : un formulaire method="dialog" ferme la fenêtre -->
+        <form method="dialog"><button class="ir-modal-close" aria-label="Fermer"></button></form>
+        <!-- Titre et texte de la fenêtre -->
+        <h2 id="supprimer-titre">Supprimer la facture ?</h2>
+        <p>La facture F-001 sera effacée. Cette action est définitive.</p>
+        <!-- Boutons de réponse : ils ferment aussi la fenêtre -->
+        <form method="dialog" class="ir-modal-actions">
+          <button class="ir-btn ir-btn-outline">Annuler</button>
+          <button class="ir-btn ir-btn-danger">Supprimer</button>
+        </form>
+      </dialog>
+    </div>
+    <h4>Sans <code>irisee.js</code> : avec votre propre script</h4>
+    <p>Le style <code>.ir-modal</code> n'a besoin que du CSS. Vous pouvez l'ouvrir vous-même avec <code>showModal()</code>, par exemple après avoir chargé des données. La croix, les boutons et la touche Échap ferment toujours la fenêtre ; <strong>avec le script ci-dessous, la fenêtre ne se ferme plus au clic sur le fond.</strong></p>
+    <pre>&lt;button type="button" class="ir-btn" id="ouvrir"&gt;Ouvrir&lt;/button&gt;
+&lt;dialog class="ir-modal" id="confirmer"&gt;…&lt;/dialog&gt;
+
+&lt;script&gt;
+  // ce script ouvre seulement : un clic sur le fond ne fermera pas la fenêtre
+  document.getElementById('ouvrir').addEventListener('click', () =&gt; {
+    document.getElementById('confirmer').showModal();
+  });
+&lt;/script&gt;</pre>
+    <p>Placez le script après la fenêtre, en fin de page.</p>
+  </section>
+
+  <section id="tableaux">
+    <h2>Tableaux</h2>
+    <p><code>.ir-table-wrap</code> permet le défilement sur petit écran, y compris au clavier. Ajoutez <code>.ir-num</code> aux cellules de nombres pour les aligner à droite.</p>
+    <h3><code>.ir-table</code> : en-tête souligné (par défaut)</h3>
+    <div class="exemple themes large">
+      <!-- Cadre qui permet de faire défiler le tableau sur petit écran -->
+      <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Factures">
+        <table class="ir-table">
+          <!-- Titre du tableau -->
+          <caption>Factures</caption>
+          <!-- En-tête : les titres des colonnes -->
+          <thead>
+            <tr>
+              <th scope="col">Numéro</th>
+              <th scope="col">Client</th>
+              <th scope="col" class="ir-num">Montant</th>
+            </tr>
+          </thead>
+          <!-- Corps : une ligne <tr> par enregistrement -->
+          <tbody>
+            <tr>
+              <td>F-001</td>
+              <td>Exemple SARL</td>
+              <td class="ir-num">120 €</td>
+            </tr>
+            <tr>
+              <td>F-002</td>
+              <td>Société Test</td>
+              <td class="ir-num">340 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3><code>.ir-table-pills</code> : lignes en pilules</h3>
+    <p>Ajoutez cette classe à <code>.ir-table</code>.</p>
+    <div class="exemple themes large">
+      <!-- Cadre qui permet de faire défiler le tableau sur petit écran -->
+      <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Factures en pilules">
+        <table class="ir-table ir-table-pills">
+          <!-- Titre du tableau -->
+          <caption>Factures</caption>
+          <!-- En-tête : les titres des colonnes -->
+          <thead>
+            <tr>
+              <th scope="col">Numéro</th>
+              <th scope="col">Client</th>
+              <th scope="col" class="ir-num">Montant</th>
+            </tr>
+          </thead>
+          <!-- Corps : une ligne <tr> par enregistrement -->
+          <tbody>
+            <tr>
+              <td>F-001</td>
+              <td>Exemple SARL</td>
+              <td class="ir-num">120 €</td>
+            </tr>
+            <tr>
+              <td>F-002</td>
+              <td>Société Test</td>
+              <td class="ir-num">340 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tri">
+    <h3>Tri de tableau (JavaScript)</h3>
+    <p>Ajoutez <code>data-ir-sort</code> au <code>&lt;table&gt;</code> et chargez <code>js/irisee.js</code>. Un clic sur un titre trie la colonne, un second inverse l'ordre. Textes, nombres (<code>1 200,50 €</code>) et dates (<code>09/12/2026</code>) sont reconnus.</p>
+    <p><code>data-ir-nosort</code> sur un titre l'exclut du tri. <code>data-ir-value</code> sur une cellule donne la valeur à comparer à la place du texte. Le tri porte sur le premier <code>&lt;tbody&gt;</code>, sans cellules fusionnées.</p>
+    <p>Le script ajoute lui-même un bouton <code>.ir-sort</code> dans chaque titre : vous n'avez pas à l'écrire. Les jours et mois sans zéro (<code>9/12/2026</code>) sont aussi reconnus.</p>
+    <div class="exemple themes large">
+      <!-- Cadre qui permet de faire défiler le tableau sur petit écran -->
+      <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Factures triables">
+        <table class="ir-table" data-ir-sort>
+          <!-- En-tête : les titres des colonnes -->
+          <thead>
+            <tr>
+              <th scope="col">Numéro</th>
+              <th scope="col">Client</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="ir-num">Montant</th>
+            </tr>
+          </thead>
+          <!-- Corps : une ligne <tr> par enregistrement -->
+          <tbody>
+            <tr>
+              <td>F-002</td>
+              <td>Société Test</td>
+              <td>09/12/2026</td>
+              <td class="ir-num">340 €</td>
+            </tr>
+            <tr>
+              <td>F-001</td>
+              <td>Exemple SARL</td>
+              <td>02/12/2026</td>
+              <td class="ir-num">1 200,50 €</td>
+            </tr>
+            <tr>
+              <td>F-003</td>
+              <td>Atelier Démo</td>
+              <td>15/01/2027</td>
+              <td class="ir-num">90 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="onglets">
+    <h2>Onglets (JavaScript)</h2>
+    <p>Plusieurs contenus au même endroit, un seul visible à la fois. Ajoutez <code>data-ir-tabs</code> au bloc <code>.ir-tabs</code> et chargez <code>js/irisee.js</code>. Chaque lien de <code>.ir-tablist</code> pointe vers l'<code>id</code> de son contenu.</p>
+    <p>Au clavier : flèches gauche et droite, Début et Fin. Une adresse comme <code>page.html#avis</code> ouvre directement l'onglet correspondant. Sans le script, les liens et tous les contenus restent visibles.</p>
+
+    <h3><code>.ir-tabs</code> : capsule (par défaut)</h3>
+    <div class="exemple themes large">
+      <div class="ir-tabs" data-ir-tabs>
+        <!-- Les titres : un lien par onglet -->
+        <ul class="ir-tablist" aria-label="Produit">
+          <li><a href="#sac-description">Description</a></li>
+          <li><a href="#sac-details">Caractéristiques</a></li>
+          <li><a href="#sac-avis">Avis</a></li>
+        </ul>
+        <!-- Les contenus : leur id correspond au href du lien -->
+        <div id="sac-description"><p>Un sac en toile solide, pensé pour tous les jours.</p></div>
+        <div id="sac-details"><p>Contenance 18 litres, poids 620 g.</p></div>
+        <div id="sac-avis"><p>Les poches sont bien placées.</p></div>
+      </div>
+    </div>
+
+    <h3><code>.ir-tabs-line</code> : ligne avec trait qui glisse</h3>
+    <div class="exemple themes large">
+      <div class="ir-tabs ir-tabs-line" data-ir-tabs>
+        <!-- Les titres : un lien par onglet -->
+        <ul class="ir-tablist" aria-label="Produit">
+          <li><a href="#fiche-description">Description</a></li>
+          <li><a href="#fiche-details">Caractéristiques</a></li>
+          <li><a href="#fiche-avis">Avis</a></li>
+        </ul>
+        <!-- Les contenus : leur id correspond au href du lien -->
+        <div id="fiche-description"><p>Un sac en toile solide, pensé pour tous les jours.</p></div>
+        <div id="fiche-details"><p>Contenance 18 litres, poids 620 g.</p></div>
+        <div id="fiche-avis"><p>Les poches sont bien placées.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulaires">
+    <h2>Formulaires</h2>
+    <p>Dans <code>.ir-field</code>, écrivez le champ <strong>avant</strong> son <code>&lt;label&gt;</code> et ajoutez <code>placeholder=" "</code> : c'est ce qui fait remonter l'étiquette. Pour signaler une erreur, mettez <code>aria-invalid="true"</code> sur le champ et le message dans <code>&lt;small&gt;</code>. Sur un fond différent de celui de la page, indiquez sa couleur au conteneur, par exemple <code>style="--ir-field-bg: #eef"</code>, pour que l'étiquette s'y fonde.</p>
+    <h3><code>.ir-field</code> : contour (par défaut)</h3>
+    <div class="exemple themes">
+      <form class="ir-stack">
+        <!-- Champ texte : l'<input> d'abord, puis son <label> -->
+        <div class="ir-field">
+          <input id="nom" type="text" placeholder=" " autocomplete="name">
+          <label for="nom">Nom</label>
+        </div>
+        <!-- Champ en erreur : aria-invalid, et un message relié par aria-describedby -->
+        <div class="ir-field">
+          <input id="mail" type="email" value="jean@" placeholder=" " autocomplete="email" aria-invalid="true" aria-describedby="mail-erreur">
+          <label for="mail">Adresse e-mail</label>
+          <small id="mail-erreur">Adresse incomplète.</small>
+        </div>
+        <!-- Liste déroulante -->
+        <div class="ir-field">
+          <select id="sujet">
+            <option>Question</option>
+            <option>Bug</option>
+          </select>
+          <label for="sujet">Sujet</label>
+        </div>
+        <!-- Texte sur plusieurs lignes -->
+        <div class="ir-field">
+          <textarea id="message" rows="3" placeholder=" "></textarea>
+          <label for="message">Message</label>
+        </div>
+        <!-- Case à cocher -->
+        <label><input type="checkbox"> Recevoir une copie</label>
+        <!-- Bouton d'envoi -->
+        <div><button class="ir-btn" type="button">Envoyer</button></div>
+      </form>
+    </div>
+    <h3><code>.ir-field-filled</code> : champ rempli</h3>
+    <p>Ajoutez cette classe à <code>.ir-field</code>.</p>
+    <div class="exemple themes">
+      <form class="ir-stack">
+        <!-- Champ texte : l'<input> d'abord, puis son <label> -->
+        <div class="ir-field ir-field-filled">
+          <input id="nom" type="text" placeholder=" " autocomplete="name">
+          <label for="nom">Nom</label>
+        </div>
+        <!-- Champ en erreur : aria-invalid, et un message relié par aria-describedby -->
+        <div class="ir-field ir-field-filled">
+          <input id="mail" type="email" value="jean@" placeholder=" " autocomplete="email" aria-invalid="true" aria-describedby="mail-erreur">
+          <label for="mail">Adresse e-mail</label>
+          <small id="mail-erreur">Adresse incomplète.</small>
+        </div>
+        <!-- Liste déroulante -->
+        <div class="ir-field ir-field-filled">
+          <select id="sujet">
+            <option>Question</option>
+            <option>Bug</option>
+          </select>
+          <label for="sujet">Sujet</label>
+        </div>
+        <!-- Texte sur plusieurs lignes -->
+        <div class="ir-field ir-field-filled">
+          <textarea id="message" rows="3" placeholder=" "></textarea>
+          <label for="message">Message</label>
+        </div>
+        <!-- Case à cocher -->
+        <label><input type="checkbox"> Recevoir une copie</label>
+        <!-- Bouton d'envoi -->
+        <div><button class="ir-btn" type="button">Envoyer</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="theme">
+    <h2>Bouton clair/sombre</h2>
+    <p>Cet interrupteur utilise le JavaScript du framework, rangé dans <code>js/irisee.js</code>, à côté du dossier <code>css</code>. Chargez-le dans <code>&lt;head&gt;</code>, sans <code>defer</code>, pour éviter un flash du mauvais thème :</p>
+    <pre>&lt;script src="../js/irisee.js"&gt;&lt;/script&gt;</pre>
+    <p>Le choix est mémorisé dans le navigateur. Tant que rien n'est choisi, la page suit le réglage du système.</p>
+    <h3>Essayez-le : il change le thème de cette page</h3>
+    <div class="exemple">
+      <button type="button" class="ir-theme-toggle" data-ir-theme-toggle aria-label="Thème sombre"></button>
+    </div>
+    <h3>Ses deux états</h3>
+    <div class="ir-grid">
+      <div class="panneau" data-theme="light"><p><strong>Clair</strong></p><span class="ir-theme-toggle" aria-pressed="false" aria-hidden="true"></span></div>
+      <div class="panneau" data-theme="dark"><p><strong>Sombre</strong></p><span class="ir-theme-toggle" aria-pressed="true" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <section id="validation">
+    <h2>Erreurs de formulaire</h2>
+    <p>Ajoutez <code>data-ir-validate</code> au <code>&lt;form&gt;</code> : <code>js/irisee.js</code> affiche alors les erreurs sous les champs, à l'envoi puis en quittant un champ rempli. Les règles sont celles du HTML (<code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>…).</p>
+    <p>Le message vient du navigateur, dans sa langue. Pour écrire le vôtre, ajoutez <code>data-ir-error="…"</code> au champ. Sans JavaScript, le navigateur affiche ses bulles habituelles. Cette vérification aide l'utilisateur mais ne protège rien : vérifiez aussi les données sur le serveur.</p>
+    <h3>Essayez : envoyez le formulaire vide</h3>
+    <div class="exemple">
+      <form class="ir-stack" data-ir-validate>
+        <!-- Champ texte : l'<input> d'abord, puis son <label> -->
+        <div class="ir-field">
+          <input id="v-nom" type="text" placeholder=" " required data-ir-error="Indiquez votre nom.">
+          <label for="v-nom">Nom</label>
+        </div>
+        <div class="ir-field">
+          <input id="v-mail" type="email" placeholder=" " required>
+          <label for="v-mail">Adresse e-mail</label>
+        </div>
+        <label><input type="checkbox" required data-ir-error="Cochez la case pour continuer."> J'accepte les conditions</label>
+        <!-- Bouton d'envoi -->
+        <div><button class="ir-btn">Envoyer</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="etapes">
+    <h2>Formulaire par étapes (JavaScript)</h2>
+    <p>Pour une inscription découpée en plusieurs écrans. Ajoutez <code>data-ir-steps</code> au <code>&lt;form&gt;</code> et <code>data-ir-step</code> à chaque <code>&lt;fieldset&gt;</code>. La liste <code>.ir-steps</code> contient un titre par étape, dans le même ordre.</p>
+    <p>« Suivant » (<code>data-ir-next</code>) n'avance que si les champs de l'étape sont valides ; avec <code>data-ir-validate</code>, les messages s'affichent sous les champs. « Précédent » (<code>data-ir-prev</code>) revient sans rien effacer. La touche Entrée avance aussi. Écrivez ces deux boutons avec <code>hidden</code> : sans le script, toutes les étapes se suivent et le formulaire s'envoie normalement.</p>
+    <p><strong>Le découpage ne protège rien :</strong> le serveur doit vérifier toutes les données.</p>
+    <h3>Ne pas confondre : avec ou sans <code>s</code></h3>
+    <p>Au <strong>pluriel</strong>, le nom désigne l'ensemble et ne s'écrit qu'une fois. Au <strong>singulier</strong>, il désigne une seule étape et se répète sur chacune.</p>
+    <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Noms au pluriel et au singulier">
+      <table class="ir-table">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Où le mettre</th><th scope="col">Combien de fois</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>data-ir-steps</code></th><td>sur le <code>&lt;form&gt;</code></td><td>une fois</td></tr>
+          <tr><th scope="row"><code>data-ir-step</code></th><td>sur chaque <code>&lt;fieldset&gt;</code></td><td>une fois par étape</td></tr>
+          <tr><th scope="row"><code>.ir-steps</code></th><td>sur la liste <code>&lt;ol&gt;</code> des ronds numérotés</td><td>une fois</td></tr>
+          <tr><th scope="row"><code>.ir-step</code></th><td>sur chaque <code>&lt;fieldset&gt;</code></td><td>une fois par étape</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Les <code>data-ir-</code> font fonctionner le script ; les classes <code>ir-</code> donnent le style. Sur un <code>&lt;fieldset&gt;</code>, mettez donc les deux : <code>class="ir-step" data-ir-step</code>.</p>
+
+    <h3>Changer le style des champs</h3>
+    <p>Les champs en <code>.ir-field</code> sont ceux de la partie <a href="#formulaires">Formulaires</a> : rien n'est propre aux étapes. Vous pouvez donc leur donner un autre style, par exemple la variante champ rempli, en ajoutant <code>ir-field-filled</code> à côté de <code>ir-field</code> :</p>
+    <pre>&lt;div class="ir-field ir-field-filled"&gt;
+  &lt;input id="prenom" type="text" placeholder=" " required&gt;
+  &lt;label for="prenom"&gt;Prénom&lt;/label&gt;
+&lt;/div&gt;</pre>
+
+    <div class="exemple themes large">
+      <form class="ir-card ir-stack" data-ir-steps data-ir-validate>
+        <!-- Les ronds numérotés : un titre par étape, dans le même ordre -->
+        <ol class="ir-steps">
+          <li>Compte</li>
+          <li>Profil</li>
+          <li>Validation</li>
+        </ol>
+        <!-- Étape 1 : adresse e-mail et mot de passe -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Votre compte</legend>
+          <div class="ir-field">
+            <input id="insc-mail" type="email" autocomplete="email" placeholder=" " required>
+            <label for="insc-mail">Adresse e-mail</label>
+          </div>
+          <div class="ir-field">
+            <input id="insc-mdp" type="password" minlength="8" autocomplete="new-password" placeholder=" " required>
+            <label for="insc-mdp">Mot de passe (8 caractères)</label>
+          </div>
+        </fieldset>
+        <!-- Étape 2 : prénom et nom -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Votre profil</legend>
+          <div class="ir-field">
+            <input id="insc-prenom" type="text" autocomplete="given-name" placeholder=" " required>
+            <label for="insc-prenom">Prénom</label>
+          </div>
+          <div class="ir-field">
+            <input id="insc-nom" type="text" autocomplete="family-name" placeholder=" " required>
+            <label for="insc-nom">Nom</label>
+          </div>
+        </fieldset>
+        <!-- Étape 3 : cases à cocher avant l'envoi -->
+        <fieldset class="ir-step ir-stack" data-ir-step>
+          <legend>Dernière étape</legend>
+          <label><input type="checkbox"> Recevoir la lettre d'information</label>
+          <label><input type="checkbox" required data-ir-error="Vous devez accepter les conditions."> J'accepte les conditions d'utilisation</label>
+        </fieldset>
+        <!-- Boutons : « Précédent » et « Suivant » (cachés sans script), puis l'envoi -->
+        <div class="ir-steps-actions">
+          <button type="button" class="ir-btn ir-btn-outline" data-ir-prev hidden>Précédent</button>
+          <button type="button" class="ir-btn" data-ir-next hidden>Suivant</button>
+          <button class="ir-btn">Créer mon compte</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="utilitaires">
+    <h2>Utilitaires</h2>
+
+    <h3>Alignement et couleur du texte</h3>
+    <div class="exemple cadre">
+      <div>
+        <p class="ir-text-center">Texte centré</p>
+        <p class="ir-text-muted">Texte secondaire</p>
+      </div>
+    </div>
+
+    <h3>Espacements : marges et marges intérieures</h3>
+    <p>Un nom se compose de trois parties : <code>ir-</code>, puis <strong>le type et le côté</strong>, puis <strong>la taille</strong>. Par exemple <code>.ir-mt-2</code> : marge (m), en haut (t), taille 2.</p>
+    <div class="ir-table-wrap" tabindex="0" role="region" aria-label="Noms des classes d'espacement">
+      <table class="ir-table">
+        <thead><tr><th scope="col">Type</th><th scope="col">Côté</th><th scope="col">Taille</th></tr></thead>
+        <tbody>
+          <tr><td><code>m</code> marge, à l'extérieur</td><td>rien : tous les côtés</td><td><code>0</code> : aucune</td></tr>
+          <tr><td><code>p</code> padding, à l'intérieur</td><td><code>t</code> haut, <code>b</code> bas</td><td><code>1</code> : 0.5rem</td></tr>
+          <tr><td></td><td><code>l</code> gauche, <code>r</code> droite</td><td><code>2</code> : 1rem</td></tr>
+          <tr><td></td><td><code>x</code> gauche et droite, <code>y</code> haut et bas</td><td><code>3</code> : 2rem</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>.ir-mx-auto</code> centre horizontalement un bloc qui a une largeur définie.</p>
+
+    <h4>Padding : l'espace entre le bord et le contenu</h4>
+    <p>Le trait plein est le bord de l'élément, le pointillé entoure son contenu.</p>
+    <div class="exemple paddings">
+      <div class="ir-row">
+        <div class="ir-p-0"><span>ir-p-0</span></div>
+        <div class="ir-p-1"><span>ir-p-1</span></div>
+        <div class="ir-p-2"><span>ir-p-2</span></div>
+        <div class="ir-p-3"><span>ir-p-3</span></div>
+      </div>
+    </div>
+
+    <h4>Marge : l'espace autour de l'élément</h4>
+    <p>La zone hachurée est la marge.</p>
+    <div class="exemple marges">
+      <div class="ir-row">
+        <div><div class="ir-m-0">ir-m-0</div></div>
+        <div><div class="ir-m-1">ir-m-1</div></div>
+        <div><div class="ir-m-2">ir-m-2</div></div>
+        <div><div class="ir-m-3">ir-m-3</div></div>
+      </div>
+    </div>
+
+    <h4>Choisir un côté</h4>
+    <p>La même chose avec le padding ; remplacez <code>p</code> par <code>m</code> pour la marge.</p>
+    <div class="exemple paddings">
+      <div class="ir-row">
+        <div class="ir-pt-3"><span>ir-pt-3</span></div>
+        <div class="ir-pb-3"><span>ir-pb-3</span></div>
+        <div class="ir-pl-3"><span>ir-pl-3</span></div>
+        <div class="ir-pr-3"><span>ir-pr-3</span></div>
+        <div class="ir-px-3"><span>ir-px-3</span></div>
+        <div class="ir-py-3"><span>ir-py-3</span></div>
+      </div>
+    </div>
+
+    <h3>Texte réservé aux lecteurs d'écran : <code>.ir-sr-only</code></h3>
+    <p>Le texte est invisible à l'écran, mais lu à voix haute. Ici, le bouton affiche « Supprimer » et s'annonce « Supprimer la facture F-001 ».</p>
+    <div class="exemple cadre">
+      <div>
+        <button class="ir-btn ir-btn-danger">Supprimer <span class="ir-sr-only">la facture F-001</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bootstrap">
+    <h2>Utilisation avec Bootstrap</h2>
+    <p><strong>Bootstrap Icons</strong> fonctionne (voir <a href="#icones">Icônes externes</a>).</p>
+    <p><strong>Framework Bootstrap complet :</strong> grâce au préfixe <code>ir-</code>, les classes ne se mélangent plus. En revanche, les deux feuilles stylent aussi les balises sans classe (<code>body</code>, titres, liens, champs) : la dernière chargée l'emporte le plus souvent. Placez <code>irisee.css</code> après Bootstrap pour garder l'aspect Irisée, et vérifiez vos pages.</p>
+  </section>
+</main>
+<script>
+  // Affiche sous chaque rendu son propre code : les deux ne peuvent pas diverger.
+  // la documentation n'envoie rien
+  document.addEventListener('submit', e => { if (e.target.method !== 'dialog') e.preventDefault(); });
+  for (const [n, ex] of document.querySelectorAll('.exemple').entries()) {
+    const lines = ex.innerHTML.replace(/^\s*\n|\s+$/g, '').split('\n');
+    const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.search(/\S/)));
+    const pre = document.createElement('pre');
+    pre.textContent = lines.map(l => l.slice(indent)).join('\n').replaceAll('disabled=""', 'disabled').replaceAll('checked=""', 'checked').replaceAll('data-ir-sort=""', 'data-ir-sort').replaceAll('hidden=""', 'hidden').replaceAll('data-ir-steps=""', 'data-ir-steps').replaceAll('data-ir-step=""', 'data-ir-step').replaceAll('data-ir-prev=""', 'data-ir-prev').replaceAll('data-ir-next=""', 'data-ir-next').replaceAll('data-ir-tabs=""', 'data-ir-tabs').replaceAll('data-ir-close=""', 'data-ir-close').replaceAll('required=""', 'required').replaceAll('data-ir-validate=""', 'data-ir-validate').replaceAll('data-ir-theme-toggle=""', 'data-ir-theme-toggle');
+    ex.after(pre);
+    // .themes : le même rendu en clair puis en sombre (le code reste affiché une seule fois)
+    if (ex.classList.contains('themes')) {
+      const html = ex.innerHTML;
+      ex.classList.add(ex.classList.contains('large') ? 'ir-stack' : 'ir-grid'); // large : l'un sous l'autre
+      ex.innerHTML = [['light', 'Clair'], ['dark', 'Sombre']]
+        .map(([theme, nom]) => `<div class="panneau" data-theme="${theme}"><p><strong>${nom}</strong></p>${html.replace(/\s(id|for|name|aria-describedby|aria-labelledby|data-ir-open)="/g, `$&${theme}${n}-`).replace(/<ul class="ir-tablist"[\s\S]*?<\/ul>/g, list => list.replace(/href="#/g, `$&${theme}${n}-`))}</div>`)
+        .join('');
+    }
+  }
+  for (const pre of document.querySelectorAll('pre'))
+    pre.innerHTML = pre.innerHTML.replace(/&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|^[ \t]*\/\/.*$/gm, '<span class="commentaire">$&</span>');
+</script>
+</body>
+</html>
